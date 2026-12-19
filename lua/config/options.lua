@@ -14,3 +14,7 @@ vim.o.autoindent = true
 --vim.o.cindent = false -- disable overly aggressive C-style indent
 vim.opt.guicursor = ""
 vim.o.updatetime = 250
+
+vim.opt.wrap = true -- wrap long lines to fit window width
+vim.opt.linebreak = true -- wrap at word boundaries, not mid-word
+vim.opt.breakindent = true -- wrapped lines keep the same indentation as the original line

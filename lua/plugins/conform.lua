@@ -19,7 +19,7 @@ return {
           cpp = { "clang-format" },
           blade = { "blade-formatter" },
           tex = { "latexindent" },
-          kotlin = { "ktlint" },
+          --          kotlin = { "ktlint" },
           cs = { "csharpier" },
           go = { "gofumpt" },
           java = { "google-java-format" },
@@ -30,7 +30,11 @@ return {
       vim.api.nvim_create_autocmd("BufWritePre", {
         pattern = "*",
         callback = function(args)
-          require("conform").format({ bufnr = args.buf })
+          require("conform").format({
+            bufnr = args.buf,
+            timeout_ms = 3000,
+            lsp_format = "fallback",
+          })
         end,
       })
     end,
